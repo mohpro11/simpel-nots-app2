@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>Notes</h1>
+      <p id="note-count" aria-live="polite">0 notes</p>
+    </div>
+    <button id="theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false" title="Toggle theme">
+      <span aria-hidden="true" id="theme-icon">◐</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <div id="storage-banner" hidden role="alert">Storage unavailable — notes won't persist after reload</div>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Your notes</h2>
+      <ul id="notes-list" aria-live="polite"></ul>
+      <p id="empty-state">No notes yet. Create your first note above.</p>
+    </section>
+  </main>
+
+  <button id="fab" class="fab" type="button" aria-label="Create note">+</button>
+
+  <dialog id="create-dialog" aria-labelledby="dialog-title" aria-modal="true">
+    <form id="note-form" novalidate>
+      <h2 id="dialog-title">New note</h2>
+      <div class="field">
+        <label for="note-title">Title</label>
+        <input id="note-title" name="title" type="text" maxlength="200" placeholder="Title (optional)" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="note-body">Body</label>
+        <textarea id="note-body" name="body" maxlength="10000" rows="4" placeholder="Body (optional)"></textarea>
+      </div>
+      <p id="validation-msg" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>Stored locally in your browser</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
